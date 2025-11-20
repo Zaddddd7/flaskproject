@@ -1,0 +1,49 @@
+<!-- templates/teachers.html -->
+{% extends 'base.html' %}
+
+{% block title %}教师管理{% endblock %}
+
+{% block content %}
+    <div class="action-bar">
+        <h1>教师列表</h1>
+        <div>
+            <input type="text" id="searchInput" class="search-input" onkeyup="searchTable()" placeholder="🔍 搜索教师...">
+            <!-- 这里链接到统一的编辑/添加页面 -->
+            <a href="{{ url_for('edit_teacher') }}" class="btn btn-success" style="margin-left: 10px;">
+                + 添加教师
+            </a>
+        </div>
+    </div>
+
+    <div class="card" style="padding: 0;">
+        <table>
+            <thead>
+                <tr>
+                    <th>教师号</th>
+                    <th>姓名</th>
+                    <th>职称</th>
+                    <th style="text-align: center;">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.teacher_id }}</td>
+                    <td><strong>{{ teacher.name }}</strong></td>
+                    <td>{{ teacher.title }}</td>
+                    <td style="text-align: center;">
+                        <a href="{{ url_for('edit_teacher', teacher_id=teacher.teacher_id) }}" class="btn btn-sm btn-primary">编辑</a>
+                        <form action="{{ url_for('delete_teacher', teacher_id=teacher.teacher_id) }}" method="post" style="display:inline;" onsubmit="return confirm('确定要删除这位教师吗？删除后，该教师关联的课程将无法正常显示教师信息。');">
+                            <button type="submit" class="btn btn-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 30px;">暂无教师信息</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

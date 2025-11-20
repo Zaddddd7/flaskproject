@@ -1,0 +1,44 @@
+<!-- templates/enrollments.html -->
+{% extends 'base.html' %}
+
+{% block title %}选课管理{% endblock %}
+
+{% block content %}
+    <h1>为学生 <span style="color: #007bff;">{{ student.name }} ({{ student.student_id }})</span> 管理课程</h1>
+    <p>请勾选该学生需要修读的课程，然后点击保存。</p>
+
+    <form method="post">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">选择</th>
+                    <th>课程号</th>
+                    <th>课程名</th>
+                    <th>授课教师</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in all_courses %}
+                <tr>
+                    <td>
+                        <input type="checkbox" name="course_ids" value="{{ course.course_id }}"
+                               {% if course.course_id in enrolled_course_ids %}checked{% endif %}>
+                    </td>
+                    <td>{{ course.course_id }}</td>
+                    <td>{{ course.course_name }}</td>
+                    <td>{{ course.teacher.name if course.teacher else 'N/A' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">系统中暂无课程，请先添加课程。</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <button type="submit">保存选课</button>
+            <a href="{{ url_for('list_students') }}">返回学生列表</a>
+        </div>
+    </form>
+{% endblock %}

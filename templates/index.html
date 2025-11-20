@@ -1,0 +1,42 @@
+<!-- templates/index.html -->
+{% extends 'base.html' %}
+
+{% block title %}首页 - 学生管理系统{% endblock %}
+
+{% block content %}
+    <div style="text-align: center; padding: 40px 0;">
+        <h1 style="font-size: 2.5em; color: #2c3e50;">欢迎使用学生信息管理系统</h1>
+        <p style="font-size: 1.1em; color: #7f8c8d; max-width: 600px; margin: 0 auto 40px;">
+            基于 Flask 和 PostgreSQL 构建的高效数据库课程设计项目。请选择下方的模块开始管理。
+        </p>
+
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <!-- 学生管理卡片 -->
+            <a href="{{ url_for('list_students') }}" style="text-decoration: none; color: inherit;">
+                <div class="card" style="width: 200px; transition: transform 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 40px; margin-bottom: 10px;">👨‍🎓</div>
+                    <h3 style="margin: 0;">学生管理</h3>
+                    <p style="font-size: 0.9em; color: #888;">录入、编辑学生及选课</p>
+                </div>
+            </a>
+
+            <!-- 教师管理卡片 -->
+            <a href="{{ url_for('list_teachers') }}" style="text-decoration: none; color: inherit;">
+                <div class="card" style="width: 200px; transition: transform 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 40px; margin-bottom: 10px;">👩‍🏫</div>
+                    <h3 style="margin: 0;">教师管理</h3>
+                    <p style="font-size: 0.9em; color: #888;">管理教师及职称信息</p>
+                </div>
+            </a>
+
+            <!-- 课程管理卡片 -->
+            <a href="{{ url_for('list_courses') }}" style="text-decoration: none; color: inherit;">
+                <div class="card" style="width: 200px; transition: transform 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 40px; margin-bottom: 10px;">📚</div>
+                    <h3 style="margin: 0;">课程管理</h3>
+                    <p style="font-size: 0.9em; color: #888;">课程安排及成绩录入</p>
+                </div>
+            </a>
+        </div>
+    </div>
+{% endblock %}

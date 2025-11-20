@@ -1,0 +1,63 @@
+<!-- templates/course_students.html -->
+{% extends 'base.html' %}
+
+{% block title %}课程名单管理{% endblock %}
+
+{% block content %}
+    <div class="action-bar">
+        <div>
+            <h1>管理课程名单: {{ course.course_name }}</h1>
+            <p style="color: #666; margin-top: -10px;">
+                课程号: {{ course.course_id }} | 教师: {{ course.teacher.name if course.teacher else '未分配' }}
+            </p>
+        </div>
+        <div>
+            <!-- 搜索框：利用 base.html 里的 JS 快速筛选表格 -->
+            <input type="text" id="searchInput" class="search-input" onkeyup="searchTable()" placeholder="🔍 搜姓名或学号...">
+        </div>
+    </div>
+
+    <div class="card">
+        <form method="post">
+            <div style="margin-bottom: 15px; padding: 10px; background: #e8f4fd; border-radius: 4px; color: #0c5460;">
+                ℹ️ <strong>操作提示：</strong> 勾选表示该学生修读此课程，取消勾选表示将该学生从课程中移除。点击“保存名单”生效。
+            </div>
+
+            <div style="max-height: 600px; overflow-y: auto;"> <!-- 如果学生太多，允许滚动 -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 60px; text-align: center;">选择</th>
+                            <th>学号</th>
+                            <th>姓名</th>
+                            <th>班级</th>
+                            <th>性别</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in all_students %}
+                        <tr>
+                            <td style="text-align: center;">
+                                <input type="checkbox"
+                                       name="student_ids"
+                                       value="{{ student.student_id }}"
+                                       style="transform: scale(1.5); margin: 0;"
+                                       {% if student.student_id in enrolled_student_ids %}checked{% endif %}>
+                            </td>
+                            <td>{{ student.student_id }}</td>
+                            <td><strong>{{ student.name }}</strong></td>
+                            <td>{{ student.class_name }}</td>
+                            <td>{{ student.gender }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <a href="{{ url_for('list_courses') }}" class="btn" style="background: #eee; color: #333;">返回课程列表</a>
+                <button type="submit" class="btn btn-primary" style="padding: 12px 30px; font-size: 1.1em;">保存名单更改</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

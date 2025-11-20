@@ -1,0 +1,58 @@
+<!-- templates/courses.html -->
+{% extends 'base.html' %}
+
+{% block title %}课程管理{% endblock %}
+
+{% block content %}
+    <div class="action-bar">
+        <h1>课程列表</h1>
+        <div>
+            <input type="text" id="searchInput" class="search-input" onkeyup="searchTable()" placeholder="🔍 搜索课程...">
+            <a href="{{ url_for('upsert_course') }}" class="btn btn-success" style="margin-left: 10px;">
+                + 添加课程
+            </a>
+        </div>
+    </div>
+
+    <div class="card" style="padding: 0;">
+        <table>
+            <thead>
+                <tr>
+                    <th>课程号</th>
+                    <th>课程名</th>
+                    <th>学分</th>
+                    <th>授课教师</th>
+                    <th style="text-align: center;">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.course_id }}</td>
+                    <td><strong>{{ course.course_name }}</strong></td>
+                    <td><span style="background: #e0f7fa; color: #006064; padding: 2px 6px; border-radius: 4px;">{{ course.credit }} 分</span></td>
+                    <td>
+                        {% if course.teacher %}
+                            {{ course.teacher.name }}
+                        {% else %}
+                            <span style="color: #999; font-style: italic;">未分配</span>
+                        {% endif %}
+                    </td>
+                    <td style="text-align: center;">
+                        <a href="{{ url_for('upsert_course', course_id=course.course_id) }}" class="btn btn-sm btn-primary">编辑</a>
+                        <a href="{{ url_for('manage_course_students', course_id=course.course_id) }}" class="btn btn-sm" style="background: #17a2b8; color: white;">学生名单</a>
+                        <a href="{{ url_for('grade_entry', course_id=course.course_id) }}" class="btn btn-sm" style="background: #9b59b6; color: white;">录入成绩</a>
+                        <form action="{{ url_for('delete_course', course_id=course.course_id) }}" method="post" style="display:inline;" onsubmit="return confirm('确定要删除这门课程吗？');">
+                            <button type="submit" class="btn btn-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 30px;">暂无课程信息</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

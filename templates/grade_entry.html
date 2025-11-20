@@ -1,0 +1,59 @@
+<!-- templates/grade_entry.html -->
+{% extends 'base.html' %}
+
+{% block title %}成绩录入{% endblock %}
+
+{% block content %}
+    <div class="action-bar">
+        <div>
+            <h1>成绩录入: {{ course.course_name }}</h1>
+            <p style="color: #666; margin-top: -10px;">授课教师: {{ course.teacher.name if course.teacher else '未分配' }}</p>
+        </div>
+    </div>
+
+    {% if enrollments %}
+    <div class="card">
+        <form method="post">
+            <table>
+                <thead>
+                    <tr>
+                        <th>学号</th>
+                        <th>姓名</th>
+                        <th>班级</th>
+                        <th style="width: 200px;">成绩 (0-100)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.student.student_id }}</td>
+                        <td>{{ enrollment.student.name }}</td>
+                        <td>{{ enrollment.student.class_name }}</td>
+                        <td>
+                            <input type="number"
+                                   name="score_{{ enrollment.student.student_id }}"
+                                   value="{{ enrollment.score if enrollment.score is not none else '' }}"
+                                   step="0.1"
+                                   min="0"
+                                   max="100"
+                                   placeholder="-"
+                                   style="margin-bottom: 0; text-align: center; font-weight: bold;">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div style="margin-top: 20px; text-align: right;">
+                <a href="{{ url_for('list_courses') }}" class="btn" style="background: #eee; color: #333; margin-right: 10px;">返回</a>
+                <button type="submit" class="btn btn-primary">保存所有成绩</button>
+            </div>
+        </form>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; padding: 40px;">
+        <p style="color: #999; font-size: 1.1em;">目前还没有学生选修这门课程。</p>
+        <a href="{{ url_for('list_courses') }}" class="btn btn-primary">返回课程列表</a>
+    </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+<!-- templates/login.html -->
+{% extends 'base.html' %}
+
+{% block title %}管理员登录{% endblock %}
+
+{% block content %}
+    <div style="max-width: 400px; margin: 60px auto;">
+        <div class="card" style="padding: 40px;">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">管理员登录</h2>
+            <form method="post">
+                <label>用户名</label>
+                <input type="text" name="username" required placeholder="请输入用户名">
+
+                <label>密码</label>
+                <input type="password" name="password" required placeholder="请输入密码">
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 12px;">登 录</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; color: #999; font-size: 0.9em;">
+                未登录无法访问管理功能
+            </p>
+        </div>
+    </div>
+{% endblock %}

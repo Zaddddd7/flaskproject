@@ -1,0 +1,42 @@
+<!-- templates/student_form.html -->
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div style="max-width: 500px; margin: 0 auto;">
+        <h1 style="text-align: center;">{{ title }}</h1>
+
+        <div class="card">
+            <form method="post">
+                <label>学号</label>
+                <input type="text" name="student_id"
+                       value="{{ student.student_id or '' }}"
+                       {{ 'readonly' if not is_new else 'required' }}
+                       placeholder="例如: S2023001">
+
+                <label>姓名</label>
+                <input type="text" name="name"
+                       value="{{ student.name or '' }}"
+                       required
+                       placeholder="请输入学生姓名">
+
+                <label>性别</label>
+                <select name="gender">
+                    <option value="男" {% if student.gender == '男' %}selected{% endif %}>男</option>
+                    <option value="女" {% if student.gender == '女' %}selected{% endif %}>女</option>
+                </select>
+
+                <label>班级</label>
+                <input type="text" name="class_name"
+                       value="{{ student.class_name or '' }}"
+                       placeholder="例如: 计算机科学 1班">
+
+                <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                    <a href="{{ url_for('list_students') }}" class="btn" style="background: #eee; color: #333;">取消</a>
+                    <button type="submit" class="btn btn-primary">{{ '保存更改' if not is_new else '添加学生' }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

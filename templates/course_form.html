@@ -1,0 +1,45 @@
+<!-- templates/course_form.html -->
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    <form method="post">
+        <label>
+            课程号:
+            <input type="text" name="course_id"
+                   value="{{ course.course_id or '' }}"
+                   {{ 'readonly' if not is_new else 'required' }}>
+        </label>
+        <label>
+            课程名:
+            <input type="text" name="course_name"
+                   value="{{ course.course_name or '' }}"
+                   required>
+        </label>
+        <label>
+            学分:
+            <input type="number" name="credit"
+                   value="{{ course.credit or '' }}">
+        </label>
+        <label>
+            授课教师:
+            <select name="teacher_id">
+                <option value="">-- 请选择教师 --</option>
+                <!-- 遍历从后端传来的所有教师 -->
+                {% for teacher in all_teachers %}
+                    <!-- 如果当前教师是这门课的授课教师，则设为选中状态 -->
+                    <option value="{{ teacher.teacher_id }}"
+                            {% if course.teacher and course.teacher.teacher_id == teacher.teacher_id %}selected{% endif %}>
+                        {{ teacher.name }} ({{ teacher.teacher_id }})
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <button type="submit">{{ '保存更改' if not is_new else '添加课程' }}</button>
+        <a href="{{ url_for('list_courses') }}">取消</a>
+    </form>
+{% endblock %}
